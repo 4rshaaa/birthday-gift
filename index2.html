@@ -1,0 +1,417 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Princess ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #160c29, #54204f, #c05b83);
+    color: white;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px 22px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: appear 1.5s ease;
+    z-index: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.emoji {
+    font-size: 65px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-15px) rotate(8deg);
+    }
+}
+
+h1 {
+    font-size: 32px;
+    margin: 15px 0;
+    color: #ffd6e7;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #ff9ac5;
+    }
+    to {
+        text-shadow: 0 0 20px #ff4f9a;
+    }
+}
+
+.name {
+    font-size: 28px;
+    color: #ffb6d5;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #ffe8f2;
+    margin: 20px 0;
+}
+
+/* COUNTDOWN */
+
+.countdown-title {
+    margin: 25px 0 15px;
+    color: #ffd6e7;
+    font-size: 17px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.time-box {
+    background: rgba(255,255,255,0.13);
+    padding: 13px 8px;
+    border-radius: 13px;
+    min-width: 65px;
+    border: 1px solid rgba(255,255,255,0.2);
+    animation: pulse 2s infinite;
+}
+
+.time-box span {
+    display: block;
+    font-size: 25px;
+    font-weight: bold;
+    color: #ffb6d5;
+}
+
+.time-box small {
+    font-size: 11px;
+    color: #fff;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* BUTTON */
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff6b9d, #ff9a76);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px rgba(255,100,150,.3);
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* SURPRISE MESSAGE */
+
+.hidden-message {
+    display: none;
+    margin-top: 25px;
+    line-height: 1.9;
+    color: #fff0f5;
+    animation: appear 1s ease;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 13px;
+    opacity: .7;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 380px) {
+    .time-box {
+        min-width: 55px;
+        padding: 10px 5px;
+    }
+
+    .time-box span {
+        font-size: 21px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .name {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="emoji">🎂</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <div class="name">princess ❤️</div>
+
+    <p class="message">
+        Someone special deserves a day
+        as beautiful as her heart. ✨
+        A little surprise is waiting for you!
+    </p>
+
+    <h3 class="countdown-title" id="countdownHeading">
+        ✨ Countdown to your special day ✨
+    </h3>
+
+    <div class="countdown" id="countdown">
+
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>Days</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>Hours</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>Minutes</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>Seconds</small>
+        </div>
+
+    </div>
+
+    <button onclick="celebrate()">
+        Open Your Surprise 🎁
+    </button>
+
+    <div class="hidden-message" id="surprise">
+
+        <h2>💖 A Special Wish 💖</h2>
+
+        <p>
+            May every dream you carry in your heart
+            slowly become reality.
+
+            May you always find happiness in little things,
+            strength in difficult times,
+            and love in every corner of life.
+
+            Keep smiling and shining.
+
+            You deserve all the beautiful things
+            in this world! 🌷
+
+            <br><br>
+
+            Once again, Happy Birthday! 🎉❤️
+        </p>
+
+    </div>
+
+    <div class="footer">
+        Made with ❤️ just for you
+    </div>
+
+</div>
+
+<script>
+
+// BIRTHDAY DATE: 25 DECEMBER 2026
+// Local time: midnight
+
+const birthday = new Date(2026, 11, 25, 0, 0, 0);
+
+let celebrated = false;
+
+// COUNTDOWN
+
+function updateCountdown() {
+
+    const now = new Date();
+    const difference = birthday - now;
+
+    if (difference <= 0) {
+
+        document.getElementById("countdown").innerHTML =
+            "<h2>🎉 It's Your Special Day! 🎉</h2>";
+
+        document.getElementById("countdownHeading").innerHTML =
+            "Happy Birthday Princess! ❤️";
+
+        if (!celebrated) {
+            celebrated = true;
+            bigCelebration();
+        }
+
+        return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// CONFETTI CELEBRATION
+
+function bigCelebration() {
+
+    const end = Date.now() + 8000;
+
+    (function frame() {
+
+        confetti({
+            particleCount: 7,
+            spread: 100,
+            origin: {
+                x: Math.random(),
+                y: Math.random() * 0.5
+            }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+
+    })();
+
+    confetti({
+        particleCount: 200,
+        spread: 150,
+        origin: { y: 0.6 }
+    });
+}
+
+
+// SURPRISE BUTTON
+
+function celebrate() {
+
+    const surprise = document.getElementById("surprise");
+
+    surprise.style.display = "block";
+
+    bigCelebration();
+
+    document.querySelector("button").textContent =
+        "Happy Birthday Princess! ❤️";
+
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = ["❤️", "💗", "💕", "✨", "🌸", "🦋"][
+        Math.floor(Math.random() * 6)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
+```
